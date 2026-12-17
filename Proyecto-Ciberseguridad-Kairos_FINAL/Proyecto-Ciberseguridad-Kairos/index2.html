@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>Kairos | Laboratorio de ciberseguridad y respuesta ante incidentes</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand-header">
+        <div>
+          <h1>Distribuidora Kairos SAC</h1>
+          <p>
+            Curso de Ciberseguridad y Respuesta ante Incidentes – Laboratorio de
+            ataques, controles y respuesta – Universidad Autónoma del Perú
+          </p>
+        </div>
+        <div
+          aria-label="Logotipo de la Universidad Autónoma del Perú"
+          class="university-mark"
+        >
+          <img
+            src="assets/logo-universidad.png"
+            alt="Universidad Autónoma del Perú"
+            width="206"
+            height="62"
+          />
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="top">
+        <div class="crumb" id="breadcrumb">Inicio / Panel de casos</div>
+        <div class="buttons">
+          <button class="btn secondary" onclick="navigate('home')">
+            ⌂ Inicio</button
+          ><button class="btn secondary" onclick="navigate('controls')">
+            ⚙ Controles de seguridad</button
+          ><button class="btn secondary" onclick="navigate('soc')">
+            ◉ Centro SOC <span class="insignia hidden" id="socCount">0</span></button
+          ><button class="btn outline" onclick="resetDemo()">
+            ↺ Reiniciar pruebas
+          </button>
+        </div>
+      </div>
+      <section id="home">
+        <div class="hero">
+          <div class="eyebrow">CASO INTEGRAL · DISTRIBUIDORA KAIROS S.A.C.</div>
+          <h2>Ciberataques, controles y respuesta ante incidentes</h2>
+          <p>
+            Recorre los ataques (Unidad I), aplica los controles desde el panel
+            de seguridad y observa cómo se detecta, se gestiona y se recupera
+            la empresa (Unidad II). Todos los datos son ficticios.
+          </p>
+        </div>
+        <h3 class="grupo">Unidad I · Ataques y controles</h3>
+        <div class="grid">
+          <button class="tile" onclick="navigate('case1')">
+            <span class="symbol">✉</span><strong>Caso 1 · Phishing</strong><span>Enlace fraudulento, análisis del remitente y bloqueo de URL</span></button>
+          <button class="tile" onclick="navigate('case2')">
+            <span class="symbol">⚿</span><strong>Caso 2 · Contraseñas débiles</strong><span>Clave común, almacenamiento con hash y política de contraseñas</span></button>
+          <button class="tile" onclick="navigate('case3')">
+            <span class="symbol">⬡</span><strong>Caso 3 · Doble autenticación</strong><span>Clave comprometida y verificación MFA</span></button>
+          <button class="tile" onclick="navigate('case4')">
+            <span class="symbol">▣</span><strong>Caso 4 · Intentos de acceso</strong><span>Fuerza bruta y bloqueo de cuenta</span></button>
+          <button class="tile" onclick="navigate('case5')">
+            <span class="symbol">♙</span><strong>Caso 5 · Acceso no autorizado</strong><span>Informe restringido y control de permisos</span></button>
+        </div>
+        <h3 class="grupo">Ataques a la cadena de suministro y a la movilidad</h3>
+        <div class="grid">
+          <button class="tile" onclick="navigate('case6')">
+            <span class="symbol">✆</span><strong>Caso 6 · Smishing</strong><span>SMS fraudulento a un repartidor y lista de destinos permitidos</span></button>
+          <button class="tile" onclick="navigate('case7')">
+            <span class="symbol">$</span><strong>Caso 7 · Fraude de factura</strong><span>Cambio falso de cuenta bancaria de un proveedor</span></button>
+        </div>
+        <h3 class="grupo">Unidad II · Gestión y respuesta</h3>
+        <div class="grid">
+          <button class="tile" onclick="navigate('incidente')">
+            <span class="symbol">⚑</span><strong>Respuesta al incidente</strong><span>Guía paso a paso: detección, contención, recuperación y lecciones</span></button>
+          <button class="tile" onclick="navigate('soc')">
+            <span class="symbol">◉</span><strong>Centro SOC</strong><span>Eventos, alertas, reglas de detección y tickets</span></button>
+          <button class="tile" onclick="navigate('riesgos')">
+            <span class="symbol">▦</span><strong>Matriz de riesgos</strong><span>Riesgo inicial y residual según los controles activos</span></button>
+          <button class="tile" onclick="navigate('continuidad')">
+            <span class="symbol">⏱</span><strong>Impacto y continuidad</strong><span>BIA, RTO, RPO y gestión de crisis</span></button>
+          <button class="tile" onclick="navigate('arquitectura')">
+            <span class="symbol">▤</span><strong>Arquitectura de seguridad</strong><span>Defensa en profundidad por capas</span></button>
+        </div>
+      </section>
+      <section class="hidden" id="controls">
+        <div class="card">
+          <span class="step">Administración de seguridad</span>
+          <h2>Controles de seguridad</h2>
+          <p class="section-note">
+            Este panel es independiente de los escenarios de ataque. Activa las
+            medidas de protección y regresa al caso correspondiente para
+            observar sus efectos.
+          </p>
+          <p class="resumen-ctrl" id="ctrlResumen"></p>
+          <div class="buttons">
+            <button class="btn" onclick="setTodosControles(true)">Activar todos</button>
+            <button class="btn outline" onclick="setTodosControles(false)">Desactivar todos</button>
+          </div>
+          <div class="controls-grid">
+            <div class="control-box">
+              <h3>Caso 1 · Bloqueo de URL</h3>
+              <label class="toggle"
+                ><input id="urlPolicy" onchange="toggleControl('url')" type="checkbox" />
+                Activar navegación segura</label
+              >
+              <p id="urlStatus"></p>
+              <p class="muted small">Impide abrir el enlace fraudulento del correo de Carlos.</p>
+            </div>
+            <div class="control-box">
+              <h3>Caso 2 · Política de contraseñas</h3>
+              <label class="toggle"
+                ><input id="pwPolicy" onchange="toggleControl('pw')" type="checkbox" />
+                Activar contraseñas seguras</label
+              >
+              <p id="pwStatus"></p>
+              <p class="muted small">Exige un mínimo de 15 caracteres (criterio de NIST SP 800-63B-4 cuando la contraseña es el único factor) y rechaza contraseñas comunes. Para proteger una cuenta existente, también debes cambiar su contraseña.</p>
+            </div>
+            <div class="control-box">
+              <h3>Caso 2 · Hash con sal</h3>
+              <label class="toggle"
+                ><input id="hashPolicy" onchange="toggleControl('hash')" type="checkbox" />
+                Guardar contraseñas con hash y sal</label
+              >
+              <p id="hashStatus"></p>
+              <p class="muted small">Cambia cómo se almacena la contraseña en la base de datos. Protege ante una fuga, pero no corrige una contraseña débil.</p>
+            </div>
+            <div class="control-box">
+              <h3>Caso 3 · Autenticación MFA</h3>
+              <label class="toggle"
+                ><input id="mfaPolicy" onchange="toggleControl('mfa')" type="checkbox" />
+                Exigir segunda verificación</label
+              >
+              <p id="mfaStatus"></p>
+              <p class="muted small">Bloquea el ingreso con una contraseña comprometida cuando falta el código de prueba.</p>
+            </div>
+            <div class="control-box">
+              <h3>Caso 4 · Límite de intentos</h3>
+              <label class="toggle"
+                ><input id="lockPolicy" onchange="toggleControl('lock')" type="checkbox" />
+                Bloquear después de 3 intentos fallidos</label
+              >
+              <p id="lockStatus"></p>
+              <p class="muted small">El bloqueo de demostración dura hasta reiniciar el caso.</p>
+            </div>
+            <div class="control-box">
+              <h3>Caso 5 · Control de permisos</h3>
+              <label class="toggle"
+                ><input id="rbacPolicy" onchange="toggleControl('rbac')" type="checkbox" />
+                Aplicar permisos según el rol</label
+              >
+              <p id="rbacStatus"></p>
+              <p class="muted small">Impide que un usuario de Ventas consulte el informe reservado para Administración.</p>
+            </div>
+            <div class="control-box">
+              <h3>Caso 6 · Lista de destinos permitidos (MDM)</h3>
+              <label class="toggle"
+                ><input id="smsPolicy" onchange="toggleControl('sms')" type="checkbox" />
+                Bloquear enlaces fuera de la lista en celulares</label
+              >
+              <p id="smsStatus"></p>
+              <p class="muted small">Impide que el celular del repartidor abra destinos no autorizados.</p>
+            </div>
+            <div class="control-box">
+              <h3>Caso 7 · Verificación de proveedores</h3>
+              <label class="toggle"
+                ><input id="invoicePolicy" onchange="toggleControl('invoice')" type="checkbox" />
+                Exigir verificación y doble aprobación</label
+              >
+              <p id="invoiceStatus"></p>
+              <p class="muted small">Retiene pagos a cuentas bancarias nuevas hasta confirmar por un canal independiente.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn" onclick="navigate('home')">
+              Volver a los casos
+            </button>
+          </div>
+        </div>
+        <div class="footnote">
+          Los controles de este panel están simulados mediante JavaScript dentro
+          del navegador. No modifican las políticas reales de tu equipo ni de
+          una empresa.
+        </div>
+      </section>
+      <section class="hidden" id="case1">
+        <div class="card">
+          <span class="step">Caso 1 / Ataque de phishing</span>
+          <h2>Enlace fraudulento y bloqueo de URL</h2>
+          <p class="section-note">
+            Carlos recibe un mensaje que suplanta al área de Sistemas. Prueba
+            abrir el enlace con el control desactivado y luego activado.
+          </p>
+          <div class="buttons">
+            <button class="btn secondary" onclick="setPhishView('victim')">
+              Vista de Carlos</button
+            ><button class="btn secondary" onclick="setPhishView('observer')">
+              Panel de observación
+            </button>
+          </div>
+          <p>
+            Estado del control: <span class="status" id="phishBadge"></span>
+          </p>
+          <div id="victim">
+            <div class="mail">
+              <div class="folders">
+                <div>📥 Bandeja de entrada</div>
+                <div>Enviados</div>
+                <div>Correo no deseado</div>
+              </div>
+              <div>
+                <div class="email" id="phishEmail">
+                  <p class="muted small">Bandeja de entrada · 1 mensaje</p>
+                  <h3>Actualización urgente de contraseña</h3>
+                  <p>
+                    <strong>De:</strong> Soporte de Sistemas
+                    &lt;soporte@kairos-ayuda.example&gt;<br /><strong
+                      >Para:</strong
+                    >
+                    Carlos Ramírez
+                  </p>
+                  <hr />
+                  <p>
+                    Estimado Carlos: por motivos de seguridad, debe actualizar
+                    su contraseña dentro de las próximas 24 horas para evitar el
+                    bloqueo temporal de su cuenta.
+                  </p>
+                  <button class="btn" onclick="openPhish()">
+                    Actualizar contraseña
+                  </button>
+                  <p>Atentamente,<br />Área de Sistemas</p>
+                </div>
+                <div class="message bad hidden" id="phishBlocked">
+                  <strong
+                    >Acceso bloqueado por política de navegación segura.</strong
+                  >
+                  <p>
+                    El enlace ha sido identificado como un destino de riesgo. No
+                    se introdujeron credenciales.
+                  </p>
+                </div>
+                <div class="email hidden" id="phishForm">
+                  <h3>Portal de actualización (simulado)</h3>
+                  <p class="muted small">
+                    Usa exclusivamente los datos ficticios indicados.
+                  </p>
+                  <label class="field">Usuario inventado</label
+                  ><input
+                    autocomplete="off"
+                    id="phishUser"
+                    placeholder="carlos_demo"
+                    type="text"
+                  /><label class="field">Clave de laboratorio</label
+                  ><input
+                    autocomplete="off"
+                    id="phishPass"
+                    placeholder="clave_demo"
+                    type="text"
+                  />
+                  <p class="muted small">
+                    Claves permitidas: clave_demo, prueba123, taller2026.
+                  </p>
+                  <button class="btn" onclick="submitPhish()">
+                    Confirmar actualización
+                  </button>
+                  <div class="message hidden" id="phishFeedback"></div>
+                </div>
+                <div class="message ok hidden" id="phishDone">
+                  <strong>Solicitud procesada (simulación).</strong> Revisa el
+                  panel de observación para comprobar la exposición de datos
+                  ficticios.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hidden" id="observer">
+            <h3>Panel de observación · Perspectiva del atacante</h3>
+            <p class="muted small">
+              Registro local de eventos y credenciales exclusivamente ficticias.
+            </p>
+            <div id="events"></div>
+          </div>
+          <div class="actions">
+            <button class="btn secondary" onclick="analizarRemitente()">
+              Analizar remitente (OSINT)
+            </button>
+          </div>
+          <div class="hidden panel-osint" id="osintPanel"></div>
+          <div class="actions">
+            <button class="btn secondary" onclick="resetPhish()">
+              Repetir este caso</button
+            ><button class="btn outline" onclick="navigate('home')">
+              Volver al panel
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="hidden" id="case2">
+        <div class="card">
+          <span class="step">Caso 2 / Ataque por contraseña débil</span>
+          <h2>Contraseñas poco seguras</h2>
+          <p class="section-note">
+            Una cuenta de laboratorio tiene inicialmente la contraseña
+            <strong>123456</strong>. Comprueba si un tercero puede adivinarla y
+            después aplica la política de seguridad desde el panel
+            independiente.
+          </p>
+          <p>Estado del control: <span class="status" id="pwBadge"></span></p>
+          <p>Hash con sal en la base de datos: <span class="status off" id="hashBadge"></span></p>
+          <div class="split">
+            <div class="pane">
+              <span class="step">Escenario del atacante</span>
+              <h3>Intento de inicio de sesión</h3>
+              <p class="muted small">
+                Cuenta objetivo: <strong>carlos_demo</strong>
+              </p>
+              <label class="field" for="pwGuess"
+                >Contraseña que intenta el atacante</label
+              ><input
+                autocomplete="off"
+                id="pwGuess"
+                placeholder="Ejemplo: 123456"
+                type="text"
+              />
+              <div class="actions">
+                <button class="btn" onclick="tryLogin()">Probar acceso</button>
+              </div>
+              <div
+                aria-live="polite"
+                class="message hidden"
+                id="pwAttackResult"
+              ></div>
+            </div>
+            <div class="pane">
+              <span class="step">Acción del responsable de Sistemas</span>
+              <h3>Cambio de contraseña</h3>
+              <p class="muted small">
+                La política se activa únicamente en
+                <strong>Controles de seguridad</strong>. Aquí se realiza el
+                cambio de clave de la cuenta de prueba.
+              </p>
+              <label class="field" for="pwNew"
+                >Nueva contraseña de laboratorio</label
+              ><input
+                autocomplete="off"
+                id="pwNew"
+                placeholder="Ejemplo: KairosDemo2026!"
+                type="text"
+              />
+              <div class="actions">
+                <button class="btn" onclick="savePassword()">
+                  Guardar nueva contraseña
+                </button>
+              </div>
+              <div
+                aria-live="polite"
+                class="message hidden"
+                id="pwSaveResult"
+              ></div>
+            </div>
+          </div>
+          <div class="pane pane-full">
+            <span class="step">Almacenamiento y criptografía</span>
+            <h3>Base de datos de usuarios</h3>
+            <div id="pwDb"></div>
+            <div class="actions">
+              <button class="btn secondary" onclick="fugarBaseDatos()">
+                Simular fuga de la base de datos
+              </button>
+            </div>
+            <div class="hidden" id="pwLeak"></div>
+            <h3>Verificador de integridad (SHA-256)</h3>
+            <p class="muted small">
+              Edita una sola letra del documento y comprueba que el hash cambia
+              por completo.
+            </p>
+            <textarea id="docTexto" rows="3" aria-label="Texto del documento">Orden de compra OC-2026-044: 120 cajas, total S/ 8 900, cuenta registrada del proveedor.</textarea>
+            <div class="actions">
+              <button class="btn" onclick="calcularIntegridad()">Calcular y verificar</button>
+              <button class="btn outline" onclick="restaurarDocumento()">Restaurar texto original</button>
+            </div>
+            <p class="small">SHA-256: <span class="mono" id="docHash">—</span></p>
+            <div aria-live="polite" class="message hidden" id="docResultado"></div>
+          </div>
+          <div class="actions">
+            <button class="btn secondary" onclick="resetPasswordCase()">
+              Repetir este caso</button
+            ><button class="btn outline" onclick="navigate('home')">
+              Volver al panel
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="hidden" id="case3">
+        <div class="card">
+          <span class="step">Caso 3 / Uso de credenciales comprometidas</span>
+          <h2>Falta de doble autenticación (MFA)</h2>
+          <p class="section-note">
+            Un tercero conoce la contraseña de una cuenta ficticia. Sin MFA,
+            puede entrar. Con MFA, necesita además un código que solo posee el
+            titular.
+          </p>
+          <p>
+            Estado del control: <span class="status off" id="mfaBadge"></span>
+          </p>
+          <div class="split">
+            <div class="pane">
+              <span class="step">Escenario del atacante</span>
+              <h3>Acceso con contraseña conocida</h3>
+              <p class="small muted">
+                Cuenta de laboratorio: <strong>carlos_mfa</strong> · Contraseña
+                comprometida de prueba: <strong>Kairos123!</strong>
+              </p>
+              <label class="field" for="mfaPass">Contraseña conocida</label
+              ><input
+                autocomplete="off"
+                id="mfaPass"
+                placeholder="Kairos123!"
+                type="text"
+              />
+              <div class="actions">
+                <button class="btn" onclick="attemptMfa()">
+                  Intentar ingresar
+                </button>
+              </div>
+              <div class="hidden" id="mfaChallenge">
+                <label class="field" for="mfaCode"
+                  >Código de segunda verificación</label
+                ><input
+                  id="mfaCode"
+                  inputmode="numeric"
+                  maxlength="6"
+                  placeholder="6 dígitos"
+                  type="text"
+                />
+                <div class="actions">
+                  <button class="btn" onclick="verifyMfa()">
+                    Verificar código
+                  </button>
+                </div>
+              </div>
+              <div
+                aria-live="polite"
+                class="message hidden"
+                id="mfaResult"
+              ></div>
+            </div>
+            <div class="pane">
+              <span class="step">Perspectiva del titular</span>
+              <h3>Segundo factor de laboratorio</h3>
+              <p>
+                El titular tiene un código de demostración que el atacante no
+                conoce.
+              </p>
+              <button class="btn secondary" onclick="showOwnerCode()">
+                Mostrar código del titular
+              </button>
+              <div class="message hidden" id="ownerCode">
+                Código ficticio del titular: <strong>482913</strong>. Solo úsalo
+                para demostrar el acceso legítimo, no para el intento del
+                atacante.
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn secondary" onclick="resetMfa()">
+              Repetir este caso</button
+            ><button class="btn outline" onclick="navigate('home')">
+              Volver al panel
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="hidden" id="case4">
+        <div class="card">
+          <span class="step">Caso 4 / Intentos repetidos de acceso</span>
+          <h2>Falta de control de intentos de inicio de sesión</h2>
+          <p class="section-note">
+            El atacante prueba varias contraseñas sobre una cuenta ficticia. Con
+            la protección activada, tres errores bloquean los intentos
+            siguientes.
+          </p>
+          <p>
+            Estado del control: <span class="status off" id="lockBadge"></span>
+          </p>
+          <div class="split">
+            <div class="pane">
+              <span class="step">Escenario del atacante</span>
+              <h3>Prueba de contraseñas</h3>
+              <p class="small muted">
+                Cuenta: <strong>ventas_demo</strong>. Contraseña correcta del
+                laboratorio: <strong>Ventas2026!</strong>
+              </p>
+              <label class="field" for="lockGuess">Contraseña a probar</label
+              ><input
+                autocomplete="off"
+                id="lockGuess"
+                placeholder="Ejemplo: 123456"
+                type="text"
+              />
+              <div class="actions">
+                <button class="btn" onclick="attemptLock()">
+                  Intentar ingresar
+                </button>
+              </div>
+              <div
+                aria-live="polite"
+                class="message hidden"
+                id="lockResult"
+              ></div>
+            </div>
+            <div class="pane">
+              <span class="step">Registro de accesos</span>
+              <h3>Estado de la cuenta</h3>
+              <p class="message" id="lockCounter">
+                Intentos fallidos: 0 · Cuenta habilitada
+              </p>
+              <div class="small muted" id="lockHistory">
+                Todavía no hay intentos.
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn secondary" onclick="resetLock()">
+              Reiniciar intentos de este caso</button
+            ><button class="btn outline" onclick="navigate('home')">
+              Volver al panel
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="hidden" id="case5">
+        <div class="card">
+          <span class="step">Caso 5 / Acceso indebido a información</span>
+          <h2>Falta de control de acceso por roles</h2>
+          <p class="section-note">
+            Un trabajador del área de Ventas intenta abrir un reporte reservado
+            para Administración. Sin permisos, puede verlo; con permisos, el
+            acceso se deniega.
+          </p>
+          <p>
+            Estado del control: <span class="status off" id="rbacBadge"></span>
+          </p>
+          <div class="split">
+            <div class="pane">
+              <span class="step">Usuario que intenta acceder</span>
+              <h3>Consulta de documento interno</h3>
+              <label class="field" for="roleSelect">Cuenta de laboratorio</label
+              ><select class="input-select" id="roleSelect">
+                <option value="ventas">Lucía — Ventas</option>
+                <option value="admin">Ana — Administración</option>
+              </select>
+              <p class="small muted">
+                Recurso solicitado:
+                <strong>Informe reservado de Administración</strong>
+              </p>
+              <button class="btn" onclick="attemptResource()">
+                Abrir informe
+              </button>
+              <div
+                aria-live="polite"
+                class="message hidden"
+                id="rbacResult"
+              ></div>
+              <div class="message hidden" id="restrictedDoc">
+                <strong>Informe reservado (datos ficticios)</strong>
+                <p>Presupuesto de laboratorio: S/ 45 000 · Estado: interno.</p>
+              </div>
+            </div>
+            <div class="pane">
+              <span class="step">Regla de autorización</span>
+              <h3>Permisos del recurso</h3>
+              <p><strong>Ventas:</strong> no autorizado para el informe.</p>
+              <p>
+                <strong>Administración:</strong> autorizado para el informe.
+              </p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn secondary" onclick="resetRbac()">
+              Repetir este caso</button
+            ><button class="btn outline" onclick="navigate('home')">
+              Volver al panel
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="hidden" id="case6">
+        <div class="card">
+          <span class="step">Caso 6 / Smishing a un repartidor</span>
+          <h2>SMS fraudulento y control de destinos en celulares</h2>
+          <p class="section-note">
+            Marco, repartidor de Kairos, recibe un SMS que dice venir de
+            Logística. Abre el enlace con el control desactivado y luego
+            activado.
+          </p>
+          <p>Estado del control: <span class="status off" id="smsBadge"></span></p>
+          <div class="sms-tel">
+            <div class="message" id="smsMsg">
+              <p class="muted small">SMS · remitente: KAIROS-LOG</p>
+              <p>Tu ruta de mañana cambió. Confirma tu turno aquí: kairos-rutas.example/turno</p>
+              <button class="btn" onclick="openSms()">Abrir enlace</button>
+            </div>
+            <div class="message bad hidden" id="smsBlocked">
+              <strong>Enlace bloqueado por la política del dispositivo.</strong>
+              <p>El destino no está en la lista de sitios permitidos de Kairos. No se ingresaron datos.</p>
+            </div>
+            <div class="email hidden" id="smsForm">
+              <h3>Portal de turnos (simulado)</h3>
+              <p class="muted small">Usa exclusivamente datos ficticios.</p>
+              <label class="field" for="smsUser">Usuario inventado</label>
+              <input autocomplete="off" id="smsUser" placeholder="marco_demo" type="text" />
+              <label class="field" for="smsPass">Clave de laboratorio</label>
+              <input autocomplete="off" id="smsPass" placeholder="clave_demo" type="text" />
+              <p class="muted small">Claves permitidas: clave_demo, prueba123, taller2026.</p>
+              <button class="btn" onclick="submitSms()">Confirmar turno</button>
+              <div class="message hidden" id="smsFeedback" aria-live="polite"></div>
+            </div>
+            <div class="message ok hidden" id="smsDone">
+              <strong>Datos enviados (simulación).</strong> Revisa el Centro SOC: se generó una alerta por credenciales entregadas desde un celular.
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn secondary" onclick="resetSms()">Repetir este caso</button>
+            <button class="btn outline" onclick="navigate('home')">Volver al panel</button>
+          </div>
+        </div>
+      </section>
+      <section class="hidden" id="case7">
+        <div class="card">
+          <span class="step">Caso 7 / Fraude de factura de proveedor</span>
+          <h2>Cambio falso de cuenta bancaria</h2>
+          <p class="section-note">
+            Administración recibe un correo que parece de un proveedor habitual
+            y pide pagar la factura a una cuenta bancaria nueva. Aprueba el pago
+            con el control desactivado y luego activado.
+          </p>
+          <p>Estado del control: <span class="status off" id="invoiceBadge"></span></p>
+          <div class="email">
+            <p class="muted small">Bandeja de Administración (Ana)</p>
+            <h3>Factura F001-00892 · Cambio de cuenta de pago</h3>
+            <p><strong>De:</strong> Cobranzas Logística Andina &lt;cobranzas@logistica-andina-pagos.example&gt;</p>
+            <p>Estimada Ana: por una auditoría hemos cambiado de banco. Por favor pague la factura F001-00892 por <strong>S/ 18 450</strong> a la nueva cuenta indicada en el adjunto. Es urgente: vence hoy.</p>
+            <div class="actions">
+              <button class="btn" onclick="aprobarPago()">Aprobar pago a la cuenta nueva</button>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn secondary hidden" id="provVerificar" onclick="verificarProveedor()">Llamar al contacto registrado del proveedor</button>
+            <button class="btn hidden" id="provPagarOk" onclick="pagarCuentaRegistrada()">Pagar a la cuenta registrada</button>
+          </div>
+          <div class="message hidden" id="provResultado" aria-live="polite"></div>
+          <p class="muted small">Montos, proveedor y dominios son ficticios.</p>
+          <div class="actions">
+            <button class="btn secondary" onclick="resetProveedor()">Repetir este caso</button>
+            <button class="btn outline" onclick="navigate('home')">Volver al panel</button>
+          </div>
+        </div>
+      </section>
+      <section class="hidden" id="incidente">
+        <div class="card">
+          <span class="step">Unidad II / Gestión de incidentes</span>
+          <h2>Respuesta al incidente de phishing (INC-001)</h2>
+          <p class="section-note">
+            Sigue el flujo de respuesta: cada decisión suma tiempo simulado y
+            queda en la bitácora. Al final se genera el informe del incidente.
+          </p>
+          <div id="incBody"></div>
+          <div class="actions">
+            <button class="btn secondary" onclick="resetIncidente()">Reiniciar la respuesta</button>
+            <button class="btn outline" onclick="navigate('home')">Volver al panel</button>
+          </div>
+        </div>
+      </section>
+      <section class="hidden" id="soc">
+        <div class="card">
+          <span class="step">Unidad II / CyberSOC</span>
+          <h2>Centro de operaciones de seguridad</h2>
+          <p class="section-note">
+            Todo lo que ocurre en los casos se registra aquí. Las reglas
+            generan alertas y las alertas abren tickets.
+          </p>
+          <div class="actions">
+            <button class="btn" onclick="socCampanaEjemplo()">Generar campaña de ejemplo</button>
+            <button class="btn outline" onclick="socLimpiar()">Limpiar registros</button>
+          </div>
+          <div id="socBody"></div>
+          <div class="actions">
+            <button class="btn outline" onclick="navigate('home')">Volver al panel</button>
+          </div>
+        </div>
+      </section>
+      <section class="hidden" id="riesgos">
+        <div class="card">
+          <span class="step">Unidad II / Gestión de riesgos</span>
+          <h2>Matriz de riesgos de Kairos</h2>
+          <p class="section-note">
+            Activa controles en el panel de seguridad y observa cómo baja el
+            riesgo residual.
+          </p>
+          <div id="riesgosBody"></div>
+          <div class="actions">
+            <button class="btn secondary" onclick="navigate('controls')">Ir a los controles</button>
+            <button class="btn outline" onclick="navigate('home')">Volver al panel</button>
+          </div>
+        </div>
+      </section>
+      <section class="hidden" id="continuidad">
+        <div class="card">
+          <span class="step">Unidad II / Continuidad</span>
+          <h2>Impacto al negocio y continuidad</h2>
+          <p class="section-note">
+            Estima cuánto cuesta una interrupción y si el respaldo cumple los
+            objetivos de recuperación.
+          </p>
+          <div id="contBody"></div>
+          <div class="actions">
+            <button class="btn outline" onclick="navigate('home')">Volver al panel</button>
+          </div>
+        </div>
+      </section>
+      <section class="hidden" id="arquitectura">
+        <div class="card">
+          <span class="step">Unidad I y II / Arquitectura</span>
+          <h2>Arquitectura de seguridad por capas</h2>
+          <p class="section-note">
+            Cada capa agrupa controles. Haz clic en un control para activarlo y
+            ver cómo cambia la arquitectura.
+          </p>
+          <div id="arqBody"></div>
+          <div class="actions">
+            <button class="btn outline" onclick="navigate('home')">Volver al panel</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="js/util.js"></script>
+    <script src="js/modulos/sha256.js"></script>
+    <script src="js/modulos/soc.js"></script>
+    <script src="js/modulos/phishing.js"></script>
+    <script src="js/modulos/contrasenas.js"></script>
+    <script src="js/modulos/mfa.js"></script>
+    <script src="js/modulos/intentos-acceso.js"></script>
+    <script src="js/modulos/control-permisos.js"></script>
+    <script src="js/modulos/smishing.js"></script>
+    <script src="js/modulos/proveedor.js"></script>
+    <script src="js/modulos/incidente.js"></script>
+    <script src="js/modulos/riesgos.js"></script>
+    <script src="js/modulos/continuidad.js"></script>
+    <script src="js/modulos/arquitectura.js"></script>
+    <script src="js/controles.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
