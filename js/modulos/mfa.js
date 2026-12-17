@@ -15,6 +15,7 @@ function attemptMfa() {
       "ACCESO DENEGADO: contraseña incorrecta.",
       false,
     );
+    socLog("Acceso", "Media", "Intento fallido sobre carlos_mfa", "login_fail", { cuenta: "carlos_mfa" });
     return;
   }
   if (!mfaEnabled) {
@@ -23,8 +24,10 @@ function attemptMfa() {
       "ACCESO CONSEGUIDO: la contraseña comprometida fue suficiente para entrar.",
       true,
     );
+    socLog("Acceso", "Media", "Ingreso a carlos_mfa con contraseña comprometida y sin segundo factor", "login_ok_sin_mfa", { cuenta: "carlos_mfa" });
     return;
   }
+  socLog("Acceso", "Info", "MFA bloqueó el acceso con la contraseña comprometida de carlos_mfa", "bloqueo", { cuenta: "carlos_mfa" });
   document.getElementById("mfaChallenge").classList.remove("hidden");
   showMessage(
     "mfaResult",

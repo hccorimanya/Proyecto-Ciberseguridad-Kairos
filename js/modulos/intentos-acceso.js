@@ -32,6 +32,7 @@ function attemptLock(value) {
       false,
     );
     lockEvents.unshift("Intento rechazado por bloqueo");
+    socLog("Acceso", "Info", "Intento rechazado: la cuenta ventas_demo está bloqueada", "bloqueo", { cuenta: "ventas_demo" });
     renderLock();
     return;
   }
@@ -42,12 +43,15 @@ function attemptLock(value) {
       true,
     );
     lockEvents.unshift("Contraseña correcta: acceso permitido");
+    socLog("Acceso", "Info", "Ingreso correcto a ventas_demo", "login_ok", { cuenta: "ventas_demo" });
     lockFails = 0;
   } else {
     lockFails++;
     lockEvents.unshift("Intento fallido n.º " + lockFails);
+    socLog("Acceso", "Media", "Intento fallido n.º " + lockFails + " sobre ventas_demo", "login_fail", { cuenta: "ventas_demo" });
     if (lockEnabled && lockFails >= 3) {
       locked = true;
+      socLog("Acceso", "Info", "ventas_demo bloqueada automáticamente tras 3 errores", "bloqueo", { cuenta: "ventas_demo" });
       showMessage(
         "lockResult",
         "CUENTA BLOQUEADA tras 3 errores. Nuevos intentos serán rechazados, incluso con la clave correcta.",
@@ -58,10 +62,6 @@ function attemptLock(value) {
     }
   }
   renderLock();
-}
-
-function tryThreeWrong() {
-  for (let i = 0; i < 3; i++) attemptLock("error_demo_" + i);
 }
 
 function resetLock() {
